@@ -1,0 +1,57 @@
+name: FIT4007 Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci
+      - run: npm run build
+      - run: npm run jdk
+      - name: Check publish directory
+        run: |
+          test -s dist/index.html
+          test -s dist/java/teavm/compiler.wasm
+          test -s dist/java/LICENSE
+          test -s dist/java/THIRD-PARTY-NOTICES.md
+          if find dist -type f \( -iname '*.pdf' -o -iname '*.ppt*' -o -iname '*.doc*' -o -iname '*.xls*' -o -iname '*.zip' -o -iname '.env*' \) -print -quit | grep -q .; then
+            echo 'Unexpected document or archive in dist' >&2
+            exit 1
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

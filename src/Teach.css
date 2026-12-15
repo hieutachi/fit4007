@@ -1,0 +1,60 @@
+﻿.ft-plan,.ft-deck {color:#142c46;line-height:1.65;overflow-wrap:anywhere}
+.ft-plan {max-width:1120px;margin:auto;padding:clamp(16px,4vw,50px);background:white}
+.ft-plan a,.ft-tag {color:#1457a4;text-decoration:underline;text-underline-offset:3px}
+.ft-tag {letter-spacing:.1em;text-decoration:none;font-size:.82rem}
+.ft-plan h1 {font-size:clamp(26px,3vw,44px);line-height:1.24;margin:.4em 0}
+.ft-plan h2 {font-size:1.35em;margin:1.5em 0 .5em;break-after:avoid}
+.ft-band,.ft-notes {background:#edf6ff;border-left:4px solid #1457a4;padding:1em}
+.ft-config input {width:6em;padding:.5em;border:1px solid #718499;border-radius:6px}
+.ft-plan table {border-collapse:collapse;table-layout:fixed;width:100%;font-size:.93em}
+.ft-plan th,.ft-plan td {vertical-align:top;text-align:left;padding:.8em;border:1px solid #cad7e2}
+.ft-plan th:first-child {width:17%}
+.ft-plan th {background:#eef4fa}
+.ft-plan ol {padding-left:1.4em;margin:0}
+.ft-plan samp {white-space:pre-wrap;display:block;font-weight:bold}
+.ft-stop {border-top:1px solid #cad7e2;padding:.8em 0;break-inside:avoid}
+.ft-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:10px 0}
+.ft-plan .ft-actions {justify-content:flex-start;margin-bottom:22px}
+.ft-actions :is(a,button,select) {display:inline-flex;align-items:center;min-height:42px;padding:8px 12px;background:white;color:#142c46;border:1px solid #bdcede;border-radius:7px;font-weight:600;line-height:1.35;font-family:inherit;font-size:14px;cursor:pointer;text-decoration:none}
+.ft-actions :disabled {opacity:.55;cursor:default}
+.ft-actions .ft-primary,.ft-actions :enabled:hover,.ft-actions a:hover {background:#1457a4;color:white;border-color:#1457a4}
+:is(.ft-plan,.ft-deck) :focus-visible {outline:3px solid #1674bf;outline-offset:2px}
+.ft-deck {background:#e1eaf2;min-height:100dvh;padding:10px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ft-stage,.ft-notes {width:min(100%,max(520px,calc((100dvh - 90px)*16/9)));container-type:inline-size}
+.ft-frame {position:relative;box-sizing:border-box;aspect-ratio:16/9;background:white;width:100%;display:flex;flex-direction:column;padding:3cqw 5cqw;gap:1.3cqw;font-size:2.1cqw;line-height:1.4;text-align:left}
+.ft-folio {display:flex;justify-content:space-between;color:#1457a4;font-size:1.65cqw;font-weight:600;border-bottom:.12cqw solid #bdcede;padding-bottom:1.4cqw}
+.ft-main {margin:auto 0;display:grid;gap:1.6cqw;grid-template-columns:minmax(0,1fr)}
+.ft-frame h1 {font-size:3.55cqw;line-height:1.24;letter-spacing:-.025em;margin:0;color:inherit;text-wrap:balance}
+.ft-frame pre {background:#142c46;color:white;font:1.65cqw/1.46 Consolas,monospace;margin:0;padding:1cqw 0;border-radius:.65cqw;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.ft-frame pre span {display:block;padding-left:6cqw;position:relative;min-height:1em}
+.ft-frame pre b {position:absolute;left:.5cqw;color:#a1d8ff}
+.ft-frame .ft-line {background:#215a93;font-weight:bold}
+.ft-main svg {width:76%;margin:auto}
+.ft-flow {display:flex;justify-content:space-between;gap:4cqw;font-size:1.9cqw}
+.ft-flow span {flex:1;background:#edf6ff;text-align:center;padding:1cqw;position:relative}
+.ft-flow span+span:before {content:'→';position:absolute;left:-3cqw}
+.ft-answer {color:#124983;border-left:.45cqw solid #1457a4;padding:1cqw 1.6cqw;background:#edf6ff;font-weight:600}
+.ft-progress {position:absolute;bottom:0;left:0;height:.5cqw;background:#1457a4}
+.ft-paper {display:none}
+@media screen and (max-width:720px) {
+ .ft-plan :is(table,tbody,tr,th,td) {display:block;width:100%!important;box-sizing:border-box}
+ .ft-plan thead {display:none}.ft-plan tr {margin-bottom:16px}
+ .ft-plan td:before {display:block;font-weight:bold;content:'Giảng viên'}
+ .ft-plan td:nth-child(3):before {content:'Sinh viên'}.ft-plan td:last-child:before {content:'Kiểm tra'}
+ .ft-deck {justify-content:flex-start}.ft-frame {aspect-ratio:auto;min-height:54vh;gap:16px;font-size:16px;padding:16px}
+ .ft-folio,.ft-flow {font-size:13px}.ft-folio b {white-space:nowrap}.ft-frame h1 {font-size:22px}
+ .ft-frame pre {font-size:13px}.ft-frame pre span {padding-left:40px}.ft-main {gap:14px}.ft-main svg {width:100%}
+}
+@page ftLesson {size:A4;margin:14mm}
+@page ftPresentation {size:320mm 180mm;margin:0}
+@media print {
+ body:has(.ft-plan) {page:ftLesson}
+ body:has(.ft-deck) {page:ftPresentation}
+ body :has(.ft-plan,.ft-deck),body:has(.ft-plan,.ft-deck),.ft-plan,.ft-deck {display:block!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important;overflow:visible!important;background:white!important}
+ body:has(.ft-plan,.ft-deck) :is(header,footer,nav),.ft-actions,.ft-config,.ft-deck>:not(.ft-paper) {display:none!important}
+ .ft-plan {font-size:10pt;line-height:1.4}.ft-plan h1 {font-size:19pt}.ft-plan tr {break-inside:avoid}
+ .ft-paper {display:block;container-type:inline-size;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .ft-frame {break-inside:avoid;height:179.8mm;aspect-ratio:auto}.ft-frame+.ft-frame {break-before:page}
+}
+
+.ft-trace {font-size:0.85em;text-align:left;border-collapse:collapse;width:100%}.ft-trace th,.ft-trace td {padding:0 .5em;border:1px solid #bdcede}

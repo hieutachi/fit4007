@@ -1,0 +1,31 @@
+{
+  "name": "fit4007",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "node runtime.mjs",
+    "dev": "vite",
+    "build": "npm run check && tsc && vite build --base ./",
+    "check": "node check.mjs",
+    "jdk": "node jdk.mjs",
+    "preview": "vite preview --base /fit4007/"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "lucide-react": "^1.92.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3"
+  }
+}
